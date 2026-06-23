@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Edit, Trash2, Package, Camera, Video, Layers, ToggleLeft, ToggleRight } from "lucide-react";
@@ -252,6 +252,7 @@ export default function Packages() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>{editId ? "Edit Package" : "New Package"}</DialogTitle>
+            <DialogDescription className="sr-only">Configure the photography or videography package details</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 mt-2">
             <div className="grid grid-cols-2 gap-3">

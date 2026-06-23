@@ -989,6 +989,7 @@ function LogPaymentDialog({ savPct, equPct, expPct, proPct, onSuccess }: {
       <DialogContent className="bg-slate-900 border-slate-700 text-white max-w-md">
         <DialogHeader>
           <DialogTitle className="text-white font-black">Log Manual Payment</DialogTitle>
+          <DialogDescription className="sr-only">Log a manual cash or bank payment entry into the fund system</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <div>
@@ -1190,6 +1191,7 @@ function PartnerWithdrawDialog({ partnerKey, partnerName, available, onSuccess }
       <DialogContent className="bg-slate-900 border-slate-700 text-white max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-white font-black">{partnerName} — Withdrawal</DialogTitle>
+          <DialogDescription className="sr-only">Record a partner profit withdrawal from the pool</DialogDescription>
         </DialogHeader>
         <div className="space-y-3">
           <div className="bg-slate-800/60 rounded-lg px-3 py-2 text-sm">

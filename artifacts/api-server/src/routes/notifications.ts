@@ -42,7 +42,7 @@ router.get("/", async (req, res) => {
           id: `deadline-${order.id}`,
           type: "deadline_due",
           title: `Editing deadline in ${deadlineDiff === 0 ? "TODAY" : `${deadlineDiff}d`}`,
-          message: `${clientName} — ${order.subType} editing due ${order.editingDeadline}`,
+          message: `${clientName} — ${order.subType || order.serviceType} editing due ${order.editingDeadline}`,
           orderId: order.id,
           orderCode: order.orderCode,
           daysUntil: deadlineDiff,
