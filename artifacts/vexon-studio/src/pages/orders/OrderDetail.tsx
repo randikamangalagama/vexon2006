@@ -13,7 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ArrowLeft, Calendar, Camera, Clock, MapPin, Printer, Trash2, Video, Edit, Hash, Banknote, CheckCircle2, CircleDollarSign, Star } from "lucide-react";
 import { format } from "date-fns";
 import { UpdateOrderStatusBodyStatus } from "@workspace/api-client-react";
@@ -540,10 +540,7 @@ export default function OrderDetail() {
       {/* Mark Paid Dialog */}
       <Dialog open={isMarkPaidOpen} onOpenChange={setIsMarkPaidOpen}>
         <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle>Record Full Payment</DialogTitle>
-            <DialogDescription className="sr-only">Mark the remaining balance as fully received</DialogDescription>
-          </DialogHeader>
+          <DialogHeader><DialogTitle>Record Full Payment</DialogTitle></DialogHeader>
           <div className="text-sm text-muted-foreground mb-4">
             Mark Rs. {balance.toLocaleString()} as received. A budget income entry will be created automatically.
           </div>
@@ -603,10 +600,7 @@ export default function OrderDetail() {
       {/* Edit Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Edit Order</DialogTitle>
-            <DialogDescription className="sr-only">Update the order details and save changes</DialogDescription>
-          </DialogHeader>
+          <DialogHeader><DialogTitle>Edit Order</DialogTitle></DialogHeader>
           <Form {...form}>
             <form onSubmit={form.handleSubmit((data) => {
               updateOrder.mutate({ id: orderId, data: { ...order, ...data } as any }, {

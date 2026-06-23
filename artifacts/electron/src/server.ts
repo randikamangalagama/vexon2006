@@ -286,7 +286,7 @@ app.use(express.static(webPath));
 
 // Health
 app.get("/api/healthz", (_req, res) => {
-  res.json({ status: "ok", version: "2.1.0", db: "node:sqlite" });
+  res.json({ status: "ok", version: "2.0.0", db: "node:sqlite" });
 });
 
 // ─── Clients ──────────────────────────────────────────────────────────────

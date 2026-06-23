@@ -32,8 +32,7 @@ type ReportData = {
 };
 
 function printReport(report: ReportData, year: number) {
-  const s = report.studioSettings ?? { name: "Vexon Studio", phone: "", email: "", address: "", logo: undefined };
-  const { pocketBreakdown: pb, summary } = report;
+  const { studioSettings: s, pocketBreakdown: pb, summary } = report;
   const pocketConfig = [
     { key: "savings",   label: "Savings",   color: "#059669", bg: "#ecfdf5" },
     { key: "equipment", label: "Equipment", color: "#d97706", bg: "#fffbeb" },

@@ -34,9 +34,9 @@ export function logOrderPayment(
   const rows = db.prepare("SELECT * FROM settings").all() as any[];
   const s: Record<string, string> = {};
   for (const r of rows) s[r.key] = r.value;
-  const savPct = Math.min(100, Math.max(0, parseFloat(s.split_savings   ?? s.savings_split_pct   ?? "25"))) / 100;
-  const equPct = Math.min(100, Math.max(0, parseFloat(s.split_equipment ?? s.equipment_split_pct ?? "25"))) / 100;
-  const expPct = Math.min(100, Math.max(0, parseFloat(s.split_expenses  ?? s.expenses_split_pct  ?? "25"))) / 100;
+  const savPct = Math.min(100, Math.max(0, parseInt(s.savings_split_pct  || "25"))) / 100;
+  const equPct = Math.min(100, Math.max(0, parseInt(s.equipment_split_pct || "25"))) / 100;
+  const expPct = Math.min(100, Math.max(0, parseInt(s.expenses_split_pct  || "25"))) / 100;
   const savAmt = Math.round(amt * savPct * 100) / 100;
   const equAmt = Math.round(amt * equPct * 100) / 100;
   const expAmt = Math.round(amt * expPct * 100) / 100;

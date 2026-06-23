@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { useGetOrdersCalendar, getGetOrdersCalendarQueryKey } from "@workspace/api-client-react";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { format, getDaysInMonth, startOfMonth, getDay } from "date-fns";
@@ -335,7 +335,6 @@ export default function CalendarView() {
               <CalIcon className="w-4 h-4 text-blue-400" />
               {selectedDate ? format(new Date(selectedDate + "T00:00:00"), "EEEE, MMMM d, yyyy") : ""}
             </DialogTitle>
-            <DialogDescription className="sr-only">Bookings scheduled for the selected date</DialogDescription>
           </DialogHeader>
           {selectedDayData && selectedDayData.count > 0 ? (
             <div className="space-y-2 mt-1">

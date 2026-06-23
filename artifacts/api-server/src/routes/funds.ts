@@ -56,7 +56,7 @@ function getActivePartnerKeys(): string[] {
   try {
     const rows = all("SELECT name FROM partners WHERE is_active=1");
     return rows.map((r: any) => `profit_${String(r.name).toLowerCase().replace(/\s+/g, "_")}`);
-  } catch { return []; }
+  } catch { return ["profit_dilshan", "profit_tharusha"]; }
 }
 
 function getFundBalances(dateFrom?: string, dateTo?: string) {

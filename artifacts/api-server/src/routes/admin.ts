@@ -25,7 +25,7 @@ router.get("/export", async (req, res) => {
 
   res.json({
     exportedAt: new Date().toISOString(),
-    version: "2.1",
+    version: "2.0",
     data: {
       clients: clients.map((c) => ({ ...c, createdAt: c.createdAt.toISOString() })),
       orders: orders.map((o) => ({

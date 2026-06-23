@@ -45,5 +45,4 @@ linux:
 mac:
   target: dmg
   category: public.app-category.business
-asar: false
 electronVersion: 36.9.5

@@ -18,9 +18,3 @@ id = "KDldRlva3Vry-9TwVj-m1"
 uri = "file://artifacts/electron/release/Vexon-Studio-Setup-2.0.0.zip"
 type = "unspecified"
 title = "Vexon Studio Setup 2.0.0.exe (zipped)"
-
-[[outputs]]
-id = "Hz6-TxTDHdeuNTy1Cjtv1"
-uri = "file://artifacts/electron/release/Vexon Studio Setup 2.1.0.zip"
-type = "unspecified"
-title = "Vexon Studio Setup 2.1.0 — Windows Installer (.exe inside zip)"
