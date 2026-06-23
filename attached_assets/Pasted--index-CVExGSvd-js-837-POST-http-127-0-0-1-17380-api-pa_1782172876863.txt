@@ -1,0 +1,72 @@
+"index-CVExGSvd.js:837 
+ POST http://127.0.0.1:17380/api/partners 404 (Not Found)
+mutationFn	@	index-CVExGSvd.js:837
+fn	@	index-CVExGSvd.js:9
+S	@	index-CVExGSvd.js:9
+start	@	index-CVExGSvd.js:9
+execute	@	index-CVExGSvd.js:9
+await in execute		
+mutate	@	index-CVExGSvd.js:9
+(anonymous)	@	index-CVExGSvd.js:9
+U	@	index-CVExGSvd.js:837
+dC	@	index-CVExGSvd.js:8
+(anonymous)	@	index-CVExGSvd.js:8
+xT	@	index-CVExGSvd.js:8
+Ob	@	index-CVExGSvd.js:8
+Ib	@	index-CVExGSvd.js:9
+kV	@	index-CVExGSvd.js:9
+index-CVExGSvd.js:9 
+ PUT http://127.0.0.1:17380/api/settings 404 (Not Found)
+oee	@	index-CVExGSvd.js:9
+fn	@	index-CVExGSvd.js:9
+S	@	index-CVExGSvd.js:9
+start	@	index-CVExGSvd.js:9
+execute	@	index-CVExGSvd.js:9
+await in execute		
+mutate	@	index-CVExGSvd.js:9
+b	@	index-CVExGSvd.js:837
+dC	@	index-CVExGSvd.js:8
+(anonymous)	@	index-CVExGSvd.js:8
+xT	@	index-CVExGSvd.js:8
+Ob	@	index-CVExGSvd.js:8
+Ib	@	index-CVExGSvd.js:9
+kV	@	index-CVExGSvd.js:9
+index-CVExGSvd.js:9 Uncaught (in promise) Error: Failed to save settings
+    at Object.oee [as mutationFn] (index-CVExGSvd.js:9:210100)
+oee	@	index-CVExGSvd.js:9
+await in oee		
+fn	@	index-CVExGSvd.js:9
+S	@	index-CVExGSvd.js:9
+start	@	index-CVExGSvd.js:9
+execute	@	index-CVExGSvd.js:9
+await in execute		
+mutate	@	index-CVExGSvd.js:9
+b	@	index-CVExGSvd.js:837
+dC	@	index-CVExGSvd.js:8
+(anonymous)	@	index-CVExGSvd.js:8
+xT	@	index-CVExGSvd.js:8
+Ob	@	index-CVExGSvd.js:8
+Ib	@	index-CVExGSvd.js:9
+kV	@	index-CVExGSvd.js:9
+index-CVExGSvd.js:125 Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
+index-CVExGSvd.js:496 Uncaught TypeError: Cannot read properties of undefined (reading 'name')
+    at AOe (index-CVExGSvd.js:496:24)
+    at onClick (index-CVExGSvd.js:730:2171)
+    at dC (index-CVExGSvd.js:8:118012)
+    at index-CVExGSvd.js:8:123292
+    at xT (index-CVExGSvd.js:8:9040)
+    at Ob (index-CVExGSvd.js:8:119248)
+    at Ib (index-CVExGSvd.js:9:26730)
+    at kV (index-CVExGSvd.js:9:26552)
+AOe	@	index-CVExGSvd.js:496
+onClick	@	index-CVExGSvd.js:730
+dC	@	index-CVExGSvd.js:8
+(anonymous)	@	index-CVExGSvd.js:8
+xT	@	index-CVExGSvd.js:8
+Ob	@	index-CVExGSvd.js:8
+Ib	@	index-CVExGSvd.js:9
+kV	@	index-CVExGSvd.js:9"  Still no, damn it! No matter how well it works on the web, there is absolutely no point when I install and run it on my laptop. Even when I look at it right after opening the software after installing, without doing anything else, Dilshan and Tharusha are there in the budget partners. That shouldn't happen, right? Technically, no partners should be shown there when initially opening it. Why does that happen? Also, when I add a partner from the settings, they don't get added; an error comes up saying they cannot be added.
+
+Even though I manually enter the percentages for those accounts in the budget manager, they don't get added either. On top of that, the print function in the report tab doesn't work either. Just look at this console. Why is this happening? You need to check websites, blogs, comments, GitHubs, and everything about this on the internet, do an internet research, fix this error, and make the app work without a single issue.
+
+Why is this error coming? Is it happening because of an issue with Electron? Why is it that it works perfectly when checking through the preview on Replit, but when that exact same thing is built, installed on my laptop, and opened, there are a ton of errors? Why does that happen? Fix it. Even when installed and opened on the laptop, the app should open fresh without those errors. Please fix that, why does that happen? Why does it happen like that on the laptop?

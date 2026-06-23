@@ -1,0 +1,47 @@
+Alright, this budget manager system is good, but there are a few minor missing things. First of all, let me explain the system logic. It works like this:
+
+1. Payment Intake & Pending Allocations
+
+When money comes in from an order payment, it should directly show in the Monthly Income and the Main Cash. If it's a bank transfer, it should reflect in the Main Bank Account.
+
+At the same time, this incoming money should be automatically calculated and divided into sub-pockets.
+
+Correction/Addition: I forgot to mention something earlier. In addition to the three sub-pockets I mentioned before (Bank Saving, Equipment & Emergency, and Partners), please add a fourth separate pocket for Expenses.
+
+So, keep in mind that every order payment is now divided into 4 parts.
+
+Initially, these divided amounts should be displayed as "Pending". This means we haven't transferred them to the actual main Saving, Equipment & Emergency, Partners, or Expenses accounts yet. They stay pending until we accept them. Every incoming order payment will keep accumulating in this pending section.
+
+2. Accepting Allocations
+
+The moment we click "Accept", all those pending amounts should clear out and drop into the respective main accounts: Saving, Equipment/Emergency, Partners, and Expenses.
+
+Simultaneously, that money should be cleared/deducted from the main Cash and Bank balances.
+
+3. Manual Transfers & Expenses Pocket
+
+We should be able to manually transfer money from those allocated sub-pockets (Saving, Equipment/Emergency, Partners) back into Cash or the Main Bank. When we do, the balances in those pockets must update accurately.
+
+The money shown in the new Expenses pocket acts as our spendable cash—this is the physical cash on hand for the business.
+
+We must be able to transfer funds from any of these pockets (Saving, Equipment, Partners, Expenses) into the Main Bank or the Main Cash (by "Main Cash", I mean the Expenses pocket). When a transfer is made, the respective pocket's balance must automatically deduct.
+
+4. Monthly Dashboard & Filtering
+
+At the top, Monthly Revenue should display the total sum of every payment received during that month.
+
+Similarly, Monthly Expenses should show the total of all expenses.
+
+It should also display the Profit, which is the current balance left in the cash that was available to spend.
+
+We need to be able to filter and view the balances of all the pockets for a specific month or up to the current date. It should show the current amounts in those pockets based on the filter.
+
+5. Partners Account
+
+If the partners withdraw money, it must be deducted from the Partners account. If they haven't withdrawn it, it should clearly show as "not yet taken".
+
+6. Professional Reporting
+
+Every single transaction must be included in the reports. The reports need to look highly professional, just like a corporate company's financial report.
+
+It must detail: order amounts, exactly how the money was divided, manual transfers made between different accounts, amounts withdrawn by partners, amounts pending to be withdrawn, total profit, and expenses. Literally every action performed in the system must be reflected in these reports.

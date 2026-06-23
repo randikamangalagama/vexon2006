@@ -1,0 +1,20 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "e5XFn5ITdZVVLqrf1Vuv5"
+uri = "file://artifacts/electron/release/Vexon Studio Setup 1.0.0.zip"
+type = "unspecified"
+title = "Vexon Studio Setup 1.0.0.zip"
+
+[[outputs]]
+id = "doGYYIXeKvo8JQPpgt9hC"
+uri = "file://artifacts/electron/release/Vexon-Studio-Setup-1.0.0.zip"
+type = "unspecified"
+title = "Vexon Studio Setup 1.0.0 — Windows Installer (.zip)"
+
+[[outputs]]
+id = "KDldRlva3Vry-9TwVj-m1"
+uri = "file://artifacts/electron/release/Vexon-Studio-Setup-2.0.0.zip"
+type = "unspecified"
+title = "Vexon Studio Setup 2.0.0.exe (zipped)"

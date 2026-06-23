@@ -1,0 +1,77 @@
+Vexon System Bug Report & Feature Request
+
+Please review the following list of bugs and feature requests. Process them step-by-step.
+
+1. Payments & Account Splits
+When an order or payment is received, it should show as 'Pending' in the Payments section. Once we Accept it, the payment should be divided into 4 main categories (Savings, Emergency, Expenses, Partner accounts). However, currently, the split amounts do not reflect in these accounts (they appear Empty/0). This logic must be fixed so the amounts are visibly distributed.
+
+Furthermore, after placing an order and paying a deposit, we manually update the order as 'Deposit Paid'. However, this paid deposit does not appear as 'Pending' in the Budget tab's Payments section. There are no details logged about it in the budget. This must strictly be fixed.
+
+2. Expenses Account Validation
+Currently, we can add expenses even when the Expenses account has a zero balance (Empty), and the system just adds them as expenses. This should not be allowed. We should only be able to add an expense and deduct funds if there is a sufficient balance in the Expenses account.
+
+3. Budget Splits & Fund Split Configuration
+Currently, 'Fund Split Configuration' and 'Budget Splits' perform the exact same function but exist in two different places. This redundancy must be removed.
+
+Rename 'Fund Split Configuration' located in the Budget tab to 'Budget Splits'.
+
+Currently, changing and saving percentages in the Budget tab doesn't work, and the values are hardcoded to 25% in the codebase. All hardcoded percentages must be completely removed.
+
+The user should not be able to edit or save these percentages in the Budget tab. The Budget tab should be Read-Only for percentages and should only Display the values configured via the 'Budget Splits' in the Settings tab.
+
+The incoming revenue routed to Savings, Emergency, Expenses, and Partner accounts in the Budget tab must be dynamically calculated and split strictly according to the percentages defined in the 'Budget Splits' under the Settings tab.
+
+Bug to Fix: When trying to save changes in the Studio Settings tab, an error occurs. This error must be fixed so configurations can be saved properly.
+
+4. Partners Management
+Only the Partners dynamically added via the Settings tab should be displayed in the Budget tab's Partners section. Any hardcoded partner data must be removed.
+
+The funds should be distributed to each Partner's account (Pocket) strictly according to the individual Percentage assigned to them via Settings.
+
+Bug to Fix: An error occurs when trying to add Partners in the Settings tab. This must be fixed.
+
+When adding a Partner, the UI/Database should allow inputting the following details:
+
+Partner Name
+
+Role in the company
+
+Allocated Percentage (%)
+
+5. Branding & Contact and Logo
+Bug to Fix: Trying to save details like Name, Address, and Phone Numbers in the Branding & Contact section throws an error. This database/save error must be fixed.
+
+Add a feature to upload our Company Logo via the Branding & Contact section.
+
+The uploaded Logo should automatically be integrated and displayed on all system Forms and Generate Reports.
+
+6. Calendar Tab Enhancements
+Increase the overall size/dimensions of the Calendar UI.
+
+Make the Calendar UI look more professional. Every event should be clearly visible. When a specific Day is clicked, the events and details of that day should pop up or be displayed in a clean, professional layout.
+
+Add a quick, easy, and fast Year and Month selector (dropdown or navigation) at the top of the Calendar so users can easily jump to specific dates.
+
+7. Reports & PDF Exports
+Bug to Fix: In the Report tab, after generating Monthly Reports, clicking the "Export PDF" button does nothing/fails. The PDF export functionality must be fixed and working.
+
+8. Equipment Manager
+Inventory Report: Add a feature to export the current list of owned equipment as a separate PDF report.
+
+Wishlist Report: Add a feature to export the Wishlist (equipment planned for purchase) along with their estimated prices as a separate PDF report.
+
+Wishlist to Inventory Transfer: Add a button/feature to mark a wishlist item as "Purchased". Once marked, it should automatically be removed from the Wishlist UI/DB and transferred to the active Inventory list.
+
+9. Equipment Maintenance & Services
+Add a feature to assign a 'Next Service Date' (maintenance schedule) for the equipment currently in the inventory.
+
+The system should trigger a Notification when this Service Date is approaching.
+
+After servicing the equipment, the user should be able to update it by entering the 'Last Serviced Date'.
+
+Based on that new update, the system should Auto-Calculate and set the next service/maintenance date.
+
+10. STRICT CODING RULE
+Fix the above-mentioned bugs and implement the features exactly as described, one by one.
+
+DO NOT modify any other part of the codebase. All other existing functions and UI elements in the system are working perfectly. You must ensure that your changes do not break any existing functionality.

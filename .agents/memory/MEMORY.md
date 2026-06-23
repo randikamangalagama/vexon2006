@@ -1,0 +1,3 @@
+- [Budget route uses split_* keys](budget-split-keys.md) — settings table uses `split_savings/split_equipment/split_expenses` (not `*_split_pct`) for budget route; funds route uses `savings_split_pct` etc. Two separate key namespaces.
+- [SQLite column additions](sqlite-column-additions.md) — idempotent ALTER TABLE via try/catch in lib/db/src/index.ts; `addColumnIfMissing` helper runs on every server start. Drizzle schema must match.
+- [Equipment mark-purchased endpoint](equipment-mark-purchased.md) — POST /api/equipment/:id/mark-purchased sets isOwned=true, status=available, purchaseDate=today. Frontend calls this to graduate wishlist items.

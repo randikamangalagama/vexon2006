@@ -1,0 +1,24 @@
+CRITICAL BUG FIX ALERT: The previous implementations are fundamentally broken at the API and Database layer. I am getting red "Save failed" errors on the frontend, and core features are completely unusable. 
+
+Do not write any more frontend UI code until you perfectly fix and TEST the backend APIs. Here is the strict list of bugs and requirements you MUST fix immediately:
+
+**1. Settings API is Broken (Save Failed):**
+- BUG: Entering Studio Branding details (Name, Address, Email, Phone) and clicking "Save" throws a "Could not save settings" error. 
+- FIX: Check `api-server/src/routes/settings.ts`. Ensure the PUT request correctly uses Drizzle ORM to `INSERT OR REPLACE` (or `ON CONFLICT DO UPDATE`) the values in the SQLite database. Test it to ensure it returns a 200 OK.
+
+**2. Partners API is Broken (Cannot Add Partners):**
+- BUG: I cannot add any new partners. It always shows "No partners yet" and fails to save. 
+- FIX: Check `api-server/src/routes/partners.ts`. Fix the POST endpoint. Also, fix the frontend validation so that if there are 0 partners, the system actually allows me to add the first partner(s) to reach 100%. I need to be able to dynamically add employees/partners and assign them any custom percentage.
+
+**3. Budget Expense Logging (Core Requirement Missing):**
+- BUG: There is no functional way to deduct money specifically from the "Expenses" pocket for daily operational costs (like Transport, Electricity, Food).
+- FIX: Ensure the "Add Expense" feature is fully working. When an expense is recorded, it MUST explicitly deduct that exact amount from the calculated "Expenses" pocket balance. Ensure this logs correctly in `budget_entries` and updates the UI immediately.
+
+**4. Dynamic Split Rates:**
+- BUG/REQUIREMENT: The 4-way pocket split calculation MUST use the dynamic percentages saved in the Settings tab. If I change the rates and save, the entire budget calculation must recalculate based on those new rates, NOT hardcoded values.
+
+**5. PDF Export & Reports (Broken):**
+- BUG: The "Export PDF" button in Monthly Reports and the Bill/Receipt printing is broken or doesn't pull the correct dynamic data.
+- FIX: Ensure the PDF generation function correctly fetches the saved Studio Settings (Name, Address, Contacts) and the highly professional financial data (pocket breakdowns, partner shares) and successfully triggers the file download/print prompt.
+
+**MANDATORY DIRECTIVE:** You must deeply inspect the backend server logs. Fix the SQLite queries, apply the changes, and explicitly TEST the endpoints yourself before replying. Reply only when you guarantee these features are 100% bug-free and data is successfully saving to the database.

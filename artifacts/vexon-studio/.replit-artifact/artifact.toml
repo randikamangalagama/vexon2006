@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Vexon Studio Management"
+version = "1.0.0"
+id = "artifacts/vexon-studio"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18370
+
+[services.development]
+run = "pnpm --filter @workspace/vexon-studio run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vexon-studio", "run", "build" ]
+publicDir = "artifacts/vexon-studio/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18370"
+BASE_PATH = "/"

@@ -1,0 +1,26 @@
+I have another issue: when I mark an order as 'Paid' or 'Fully Completed,' the progress status on the main Orders Tab does not update instantly. It currently requires opening and closing the order details 3 or 4 times before the change reflects. Please fix this so it updates in real-time.
+
+Database Management & Safety:
+Since uninstalling the app or resetting the laptop would wipe all our data, I need a robust Database Export and Import feature.
+
+Smart Import: When importing a database file, the system should only import records that do not already exist. It must avoid creating duplicate entries if the data is already in the system.
+
+Safety Lock on Clear: Add a 'Clear Database' option, but make it restricted. The system must force an export of the current database before allowing the user to clear it. The 'Clear' button should only become active once a backup has been successfully saved.
+
+Filters:
+Update the Order Filters (and any other relevant sections) to include the combined 'Photography & Videography' category for events that involve both services.
+
+New Tab: Equipment Manager:
+Please add an 'Equipment Manager' tab to track our current gear and future purchases. Please research and include professional features like inventory tracking, maintenance schedules, or status logs to make this section comprehensive.
+
+New Tab: Business Insights & AI Consultant:
+I want a dedicated dashboard for the owners to get a 360-degree view of the business.
+
+This tab should automatically calculate total orders, profits, expenses, and income.
+
+It should provide automated AI guidance from the perspective of an Economist, Business Analyst, Accountant, and Marketer.
+
+Based on our financial data, the system should generate suggestions on how to improve management, where to cut costs, and how to grow the business in the future.
+
+Professional Billing:
+Every receipt generated must feature the Vexon Studios logo at the top. The overall layout must follow a professional studio receipt/invoice format to ensure a high-quality brand image.

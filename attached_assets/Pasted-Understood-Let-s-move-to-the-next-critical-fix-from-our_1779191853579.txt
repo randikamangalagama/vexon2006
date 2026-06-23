@@ -1,0 +1,27 @@
+Understood. Let's move to the next critical fix from our roadmap: **Expense Deductions & Dynamic Split Rates**. 
+
+Here is the exact business logic you must follow: 
+1. When income is received, it must be automatically split into 4 pockets based on dynamic percentages set by the user.
+2. The "Expenses" pocket is a cash fund specifically designated to cover daily studio operations (e.g., transport, food, electricity). Therefore, whenever an actual expense is recorded, it MUST be deducted directly from the "Expenses" pocket's balance. 
+
+**Requirements:**
+
+**1. Settings Layer (Dynamic Rates):**
+- Add 3 new default keys to the `settings` table initialization in `index.ts`: `split_savings` (default 25), `split_equipment` (default 25), `split_expenses` (default 25). 
+- Update the Settings UI to include a "Budget Splits" section where the user can edit these 3 percentages. Validate that their sum is strictly <= 100%.
+
+**2. Budget API Logic (Strict Income Splitting & Expense Deduction):**
+- Update the `api-server/src/routes/budget.ts` `/pockets` endpoint.
+- **CRITICAL - INCOMING MONEY SPLIT:** The total incoming money must be divided and deposited into the pockets strictly according to the dynamic percentages:
+  - **Savings Pocket Balance:** `totalIncome * (split_savings / 100)`
+  - **Equipment Pocket Balance:** `totalIncome * (split_equipment / 100)`
+  - **Expenses Pocket Balance:** `(totalIncome * (split_expenses / 100)) - totalExpenses` *(CRITICAL: This ensures that all recorded expenses like transport, bills, etc., directly reduce the available cash ONLY in the Expenses pocket).*
+  - **Profit Pool:** `totalIncome * ((100 - split_savings - split_equipment - split_expenses) / 100)`
+- The active partners must then explicitly divide this "Profit Pool" based on their individual `profit_share_percentage` from the `partners` table.
+
+**3. Frontend UI & Reporting Update:**
+- Update the Budget Manager's primary "Accounts" or "Pockets" tab to display these 4 computed pockets with their dynamically calculated balances.
+- Ensure that when a user records a new Expense (e.g., Category: Transport, Amount: 1000), it correctly logs into `budget_entries`.
+- Verify that the Budget Summary / Monthly Reports correctly fetch and group these expense categories so the studio owners have full visibility on what the Expenses pocket was spent on.
+
+Please implement this logic surgically and cleanly. Let me know when it is resolved.

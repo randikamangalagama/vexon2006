@@ -1,0 +1,48 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.vexonstudios.management
+productName: Vexon Studio
+copyright: Copyright © 2026 Vexon Studios
+files:
+  - filter:
+      - dist/**/*
+      - package.json
+extraResources:
+  - from: dist/server.cjs
+    to: server.cjs
+  - from: web
+    to: web
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  signingHashAlgorithms: []
+  sign: null
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  perMachine: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerSidebar: build/sidebar.bmp
+  uninstallerSidebar: build/sidebar.bmp
+  installerHeader: build/header.bmp
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Vexon Studio
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  icon: assets/icon.ico
+  category: Office
+mac:
+  target: dmg
+  category: public.app-category.business
+electronVersion: 36.9.5

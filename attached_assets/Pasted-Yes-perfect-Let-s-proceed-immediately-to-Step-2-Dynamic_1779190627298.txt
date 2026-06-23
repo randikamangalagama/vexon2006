@@ -1,0 +1,23 @@
+Yes, perfect! Let's proceed immediately to **Step 2: Dynamic Multi-Partner System**.
+
+Here are your exact requirements for this step:
+
+**1. Database Layer (SQLite/Drizzle):**
+- Create a new schema file `partners.ts` in `lib/db/src/schema/`.
+- Columns: `id` (INTEGER PRIMARY KEY AUTOINCREMENT), `name` (TEXT NOT NULL), `profit_share_percentage` (REAL NOT NULL), `is_active` (INTEGER DEFAULT 1).
+- Update `lib/db/src/schema/index.ts` to export it.
+- Update `lib/db/src/index.ts` to include the table creation: `CREATE TABLE IF NOT EXISTS partners (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, profit_share_percentage REAL NOT NULL, is_active INTEGER NOT NULL DEFAULT 1);`
+- Add seed logic in `index.ts` to insert default partners ('Dilshan' at 50.0 and 'Tharusha' at 50.0) ONLY IF the `partners` table is completely empty.
+
+**2. Backend API Layer:**
+- Create a new route `api-server/src/routes/partners.ts` to handle CRUD operations (GET, POST, PUT, DELETE) for partners.
+- Register this route in `api-server/src/routes/index.ts`.
+- **CRITICAL LOGIC UPDATE:** Open `api-server/src/routes/budget.ts`. Find the `/pockets` endpoint. Remove the hardcoded `const profitShare = netProfit / 2;` and the hardcoded `["Dilshan", "Tharusha"]` array mapping. Instead, fetch all `is_active = 1` partners from the database. Calculate each partner's pending/received shares dynamically using their specific `profit_share_percentage` (e.g., `netProfit * (partner.profit_share_percentage / 100)`). Note: Partner pocket records in `budget_entries` are currently tracked via `pocketName = partner.name`.
+
+**3. Frontend UI Layer:**
+- Create a new "Partners" management section (this could be a new tab inside the new Settings page).
+- It must allow adding new partners, editing their names and `profit_share_percentage`, and toggling `is_active` status.
+- Add front-end UI validation to ensure the sum of all active `profit_share_percentage` values equals exactly 100% before allowing a save.
+- Update the "Partners" tab inside the Budget Manager to render the dynamic list of active partners based on the updated `/pockets` API response, replacing the hardcoded Dilshan/Tharusha UI cards.
+
+Please implement this carefully. Make minimal, clean file injections. Let me know when it's done and running so I can verify before we move to Step 3.

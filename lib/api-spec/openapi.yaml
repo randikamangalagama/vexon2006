@@ -1,0 +1,938 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: Vexon Photography Studio Management API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: clients
+  - name: orders
+  - name: budget
+  - name: dashboard
+  - name: search
+  - name: reports
+  - name: notifications
+  - name: packages
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /clients:
+    get:
+      operationId: listClients
+      tags: [clients]
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: List of clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Client" }
+    post:
+      operationId: createClient
+      tags: [clients]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateClientBody" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Client" }
+
+  /clients/{id}:
+    get:
+      operationId: getClient
+      tags: [clients]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Client
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Client" }
+    put:
+      operationId: updateClient
+      tags: [clients]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateClientBody" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Client" }
+    delete:
+      operationId: deleteClient
+      tags: [clients]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { success: { type: boolean } }
+                required: [success]
+
+  /orders/calendar:
+    get:
+      operationId: getOrdersCalendar
+      tags: [orders]
+      parameters:
+        - { name: month, in: query, required: true, schema: { type: integer } }
+        - { name: year, in: query, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Calendar data
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/CalendarDay" }
+
+  /orders/create-with-client:
+    post:
+      operationId: createOrderWithClient
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateOrderWithClientBody" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OrderWithClient" }
+
+  /orders:
+    get:
+      operationId: listOrders
+      tags: [orders]
+      parameters:
+        - { name: status, in: query, schema: { type: string } }
+        - { name: type, in: query, schema: { type: string } }
+        - { name: clientId, in: query, schema: { type: integer } }
+        - { name: month, in: query, schema: { type: integer } }
+        - { name: year, in: query, schema: { type: integer } }
+        - { name: search, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Order" }
+    post:
+      operationId: createOrder
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateOrderBody" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Order
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+    put:
+      operationId: updateOrder
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateOrderBody" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+    delete:
+      operationId: deleteOrder
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { success: { type: boolean } }
+                required: [success]
+
+  /orders/{id}/status:
+    patch:
+      operationId: updateOrderStatus
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UpdateOrderStatusBody" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+
+  /orders/{id}/mark-paid:
+    patch:
+      operationId: markOrderFullyPaid
+      tags: [orders]
+      summary: Mark remaining balance as paid and auto-create budget entry
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MarkPaidBody" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+
+  /orders/{id}/fully-complete:
+    patch:
+      operationId: fullyCompleteOrder
+      tags: [orders]
+      summary: Mark order as fully completed (work done + paid)
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Order" }
+
+  /budget:
+    get:
+      operationId: listBudgetEntries
+      tags: [budget]
+      parameters:
+        - { name: month, in: query, schema: { type: integer } }
+        - { name: year, in: query, schema: { type: integer } }
+        - { name: type, in: query, schema: { type: string } }
+        - { name: paymentMode, in: query, schema: { type: string } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: pocketName, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Budget entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/BudgetEntry" }
+    post:
+      operationId: createBudgetEntry
+      tags: [budget]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateBudgetEntryBody" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BudgetEntry" }
+
+  /budget/{id}:
+    put:
+      operationId: updateBudgetEntry
+      tags: [budget]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreateBudgetEntryBody" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BudgetEntry" }
+    delete:
+      operationId: deleteBudgetEntry
+      tags: [budget]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { success: { type: boolean } }
+                required: [success]
+
+  /budget/summary:
+    get:
+      operationId: getBudgetSummary
+      tags: [budget]
+      parameters:
+        - { name: month, in: query, schema: { type: integer } }
+        - { name: year, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: Budget summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BudgetSummary" }
+
+  /budget/pockets:
+    get:
+      operationId: getBudgetPockets
+      tags: [budget]
+      parameters:
+        - { name: month, in: query, schema: { type: integer } }
+        - { name: year, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: Pocket summaries for Dilshan and Tharusha
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/PocketSummary" }
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Dashboard summary
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DashboardSummary" }
+
+  /dashboard/recent-orders:
+    get:
+      operationId: getRecentOrders
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Recent orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Order" }
+
+  /dashboard/monthly-revenue:
+    get:
+      operationId: getMonthlyRevenue
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Monthly revenue
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MonthlyRevenue" }
+
+  /dashboard/monthly-financials:
+    get:
+      operationId: getMonthlyFinancials
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Monthly income, expenses, profit
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/MonthlyFinancials" }
+
+  /notifications:
+    get:
+      operationId: getNotifications
+      tags: [notifications]
+      responses:
+        "200":
+          description: Active notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Notification" }
+
+  /search:
+    get:
+      operationId: globalSearch
+      tags: [search]
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SearchResults" }
+
+  /reports/monthly/{year}/{month}:
+    get:
+      operationId: getMonthlyReport
+      tags: [reports]
+      parameters:
+        - { name: year, in: path, required: true, schema: { type: integer } }
+        - { name: month, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Monthly report data
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MonthlyReportData" }
+
+  /reports/monthly/{year}/{month}/generate:
+    post:
+      operationId: generateMonthlyReport
+      tags: [reports]
+      parameters:
+        - { name: year, in: path, required: true, schema: { type: integer } }
+        - { name: month, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: Generated report
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MonthlyReportData" }
+
+  /export/database:
+    get:
+      operationId: exportDatabase
+      tags: [reports]
+      responses:
+        "200":
+          description: Full database export as JSON
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  clients: { type: array, items: { $ref: "#/components/schemas/Client" } }
+                  orders: { type: array, items: { $ref: "#/components/schemas/Order" } }
+                  budgetEntries: { type: array, items: { $ref: "#/components/schemas/BudgetEntry" } }
+                  exportedAt: { type: string }
+                required: [clients, orders, budgetEntries, exportedAt]
+
+  /packages:
+    get:
+      operationId: listPackages
+      tags: [packages]
+      responses:
+        "200":
+          description: List of packages
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Package" }
+    post:
+      operationId: createPackage
+      tags: [packages]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreatePackageBody" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Package" }
+
+  /packages/{id}:
+    put:
+      operationId: updatePackage
+      tags: [packages]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CreatePackageBody" }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Package" }
+    delete:
+      operationId: deletePackage
+      tags: [packages]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                required: [success]
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status: { type: string }
+      required: [status]
+
+    Client:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        address: { type: string }
+        notes: { type: string }
+        createdAt: { type: string }
+      required: [id, name, email, phone, createdAt]
+
+    CreateClientBody:
+      type: object
+      properties:
+        name: { type: string }
+        email: { type: string }
+        phone: { type: string }
+        address: { type: string }
+        notes: { type: string }
+      required: [name, email, phone]
+
+    Order:
+      type: object
+      properties:
+        id: { type: integer }
+        orderCode: { type: string }
+        clientId: { type: integer }
+        clientName: { type: string }
+        serviceType: { type: string, enum: [photography, videography] }
+        subType: { type: string }
+        eventDate: { type: string }
+        eventTime: { type: string }
+        eventEndTime: { type: string }
+        editingDeadline: { type: string }
+        eventLocation: { type: string }
+        duration: { type: number }
+        amount: { type: number }
+        depositPaid: { type: number }
+        balanceDue: { type: number }
+        status:
+          type: string
+          enum: [pending, confirmed, in_progress, completed, fully_completed, cancelled]
+        paymentStatus:
+          type: string
+          enum: [unpaid, deposit_paid, fully_paid]
+        paymentMethod: { type: string }
+        paymentMode:
+          type: string
+          enum: [cash, bank_transfer, cheque, online, other]
+        notes: { type: string }
+        deliverables: { type: string }
+        packageName: { type: string }
+        indoorOutdoor: { type: string, enum: [indoor, outdoor, both] }
+        cameraEquipment: { type: string }
+        editingStyle: { type: string }
+        numberOfSubjects: { type: integer }
+        shootingMode: { type: string }
+        colorGrading: { type: string }
+        audioRecording: { type: boolean }
+        musicIncluded: { type: boolean }
+        aspectRatio: { type: string }
+        storyType: { type: string }
+        createdAt: { type: string }
+      required: [id, orderCode, clientId, clientName, serviceType, eventDate, amount, status, paymentStatus, paymentMode, createdAt]
+
+    CreateOrderBody:
+      type: object
+      properties:
+        clientId: { type: integer }
+        serviceType: { type: string, enum: [photography, videography] }
+        subType: { type: string }
+        eventDate: { type: string }
+        eventTime: { type: string }
+        eventEndTime: { type: string }
+        editingDeadline: { type: string }
+        eventLocation: { type: string }
+        duration: { type: number }
+        amount: { type: number }
+        depositPaid: { type: number }
+        status: { type: string, enum: [pending, confirmed, in_progress, completed, fully_completed, cancelled] }
+        paymentStatus: { type: string, enum: [unpaid, deposit_paid, fully_paid] }
+        paymentMethod: { type: string }
+        paymentMode: { type: string, enum: [cash, bank_transfer, cheque, online, other] }
+        notes: { type: string }
+        deliverables: { type: string }
+        packageName: { type: string }
+        indoorOutdoor: { type: string, enum: [indoor, outdoor, both] }
+        cameraEquipment: { type: string }
+        editingStyle: { type: string }
+        numberOfSubjects: { type: integer }
+        shootingMode: { type: string }
+        colorGrading: { type: string }
+        audioRecording: { type: boolean }
+        musicIncluded: { type: boolean }
+        aspectRatio: { type: string }
+        storyType: { type: string }
+      required: [clientId, serviceType, eventDate, amount, status]
+
+    CreateOrderWithoutClientBody:
+      type: object
+      properties:
+        serviceType: { type: string, enum: [photography, videography] }
+        subType: { type: string }
+        eventDate: { type: string }
+        eventTime: { type: string }
+        eventEndTime: { type: string }
+        editingDeadline: { type: string }
+        eventLocation: { type: string }
+        duration: { type: number }
+        amount: { type: number }
+        depositPaid: { type: number }
+        status: { type: string, enum: [pending, confirmed, in_progress, completed, fully_completed, cancelled] }
+        paymentStatus: { type: string, enum: [unpaid, deposit_paid, fully_paid] }
+        paymentMethod: { type: string }
+        paymentMode: { type: string, enum: [cash, bank_transfer, cheque, online, other] }
+        notes: { type: string }
+        deliverables: { type: string }
+        packageName: { type: string }
+        indoorOutdoor: { type: string, enum: [indoor, outdoor, both] }
+        cameraEquipment: { type: string }
+        editingStyle: { type: string }
+        numberOfSubjects: { type: integer }
+        shootingMode: { type: string }
+        colorGrading: { type: string }
+        audioRecording: { type: boolean }
+        musicIncluded: { type: boolean }
+        aspectRatio: { type: string }
+        storyType: { type: string }
+      required: [serviceType, eventDate, amount, status]
+
+    CreateOrderWithClientBody:
+      type: object
+      properties:
+        client: { $ref: "#/components/schemas/CreateClientBody" }
+        order: { $ref: "#/components/schemas/CreateOrderWithoutClientBody" }
+      required: [client, order]
+
+    OrderWithClient:
+      type: object
+      properties:
+        order: { $ref: "#/components/schemas/Order" }
+        client: { $ref: "#/components/schemas/Client" }
+      required: [order, client]
+
+    UpdateOrderStatusBody:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [pending, confirmed, in_progress, completed, fully_completed, cancelled]
+      required: [status]
+
+    MarkPaidBody:
+      type: object
+      properties:
+        paymentMode: { type: string, enum: [cash, bank_transfer, cheque, online, other] }
+        reference: { type: string }
+        pocketName: { type: string }
+      required: [paymentMode]
+
+    CalendarDay:
+      type: object
+      properties:
+        date: { type: string }
+        orders:
+          type: array
+          items: { $ref: "#/components/schemas/Order" }
+        count: { type: integer }
+      required: [date, orders, count]
+
+    BudgetEntry:
+      type: object
+      properties:
+        id: { type: integer }
+        type: { type: string, enum: [income, expense] }
+        category: { type: string }
+        description: { type: string }
+        amount: { type: number }
+        date: { type: string }
+        paymentMode: { type: string, enum: [cash, bank_transfer, cheque, online, other] }
+        reference: { type: string }
+        orderId: { type: integer }
+        orderCode: { type: string }
+        pocketName: { type: string }
+        createdAt: { type: string }
+      required: [id, type, category, description, amount, date, paymentMode, createdAt]
+
+    CreateBudgetEntryBody:
+      type: object
+      properties:
+        type: { type: string, enum: [income, expense] }
+        category: { type: string }
+        description: { type: string }
+        amount: { type: number }
+        date: { type: string }
+        paymentMode: { type: string, enum: [cash, bank_transfer, cheque, online, other] }
+        reference: { type: string }
+        orderId: { type: integer }
+        pocketName: { type: string }
+      required: [type, category, description, amount, date, paymentMode]
+
+    BudgetSummary:
+      type: object
+      properties:
+        totalIncome: { type: number }
+        totalExpenses: { type: number }
+        netProfit: { type: number }
+        cashIncome: { type: number }
+        bankTransferIncome: { type: number }
+        cashExpenses: { type: number }
+        bankTransferExpenses: { type: number }
+        incomeByCategory:
+          type: array
+          items:
+            type: object
+            properties:
+              category: { type: string }
+              amount: { type: number }
+            required: [category, amount]
+        expenseByCategory:
+          type: array
+          items:
+            type: object
+            properties:
+              category: { type: string }
+              amount: { type: number }
+            required: [category, amount]
+      required: [totalIncome, totalExpenses, netProfit, cashIncome, bankTransferIncome, cashExpenses, bankTransferExpenses, incomeByCategory, expenseByCategory]
+
+    PocketSummary:
+      type: object
+      properties:
+        name: { type: string }
+        totalReceived: { type: number }
+        profitShare: { type: number }
+        pendingReceivable: { type: number }
+        entries:
+          type: array
+          items: { $ref: "#/components/schemas/BudgetEntry" }
+      required: [name, totalReceived, profitShare, pendingReceivable, entries]
+
+    DashboardSummary:
+      type: object
+      properties:
+        totalOrders: { type: integer }
+        pendingOrders: { type: integer }
+        confirmedOrders: { type: integer }
+        completedOrders: { type: integer }
+        totalRevenue: { type: number }
+        totalClients: { type: integer }
+        photographyOrders: { type: integer }
+        videographyOrders: { type: integer }
+        thisMonthRevenue: { type: number }
+        thisMonthOrders: { type: integer }
+      required: [totalOrders, pendingOrders, confirmedOrders, completedOrders, totalRevenue, totalClients, photographyOrders, videographyOrders, thisMonthRevenue, thisMonthOrders]
+
+    MonthlyRevenue:
+      type: object
+      properties:
+        month: { type: string }
+        monthNumber: { type: integer }
+        revenue: { type: number }
+        orders: { type: integer }
+      required: [month, monthNumber, revenue, orders]
+
+    MonthlyFinancials:
+      type: object
+      properties:
+        month: { type: string }
+        monthNumber: { type: integer }
+        year: { type: integer }
+        income: { type: number }
+        expenses: { type: number }
+        profit: { type: number }
+      required: [month, monthNumber, year, income, expenses, profit]
+
+    Notification:
+      type: object
+      properties:
+        id: { type: string }
+        type:
+          type: string
+          enum: [upcoming_event, deadline_due, balance_due, monthly_report]
+        title: { type: string }
+        message: { type: string }
+        orderId: { type: integer }
+        orderCode: { type: string }
+        daysUntil: { type: integer }
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+      required: [id, type, title, message, priority]
+
+    SearchResults:
+      type: object
+      properties:
+        orders:
+          type: array
+          items: { $ref: "#/components/schemas/Order" }
+        clients:
+          type: array
+          items: { $ref: "#/components/schemas/Client" }
+      required: [orders, clients]
+
+    MonthlyReportData:
+      type: object
+      properties:
+        year: { type: integer }
+        month: { type: integer }
+        monthName: { type: string }
+        generatedAt: { type: string }
+        summary:
+          type: object
+          properties:
+            totalIncome: { type: number }
+            totalExpenses: { type: number }
+            netProfit: { type: number }
+            totalOrders: { type: integer }
+            completedOrders: { type: integer }
+            newClients: { type: integer }
+          required: [totalIncome, totalExpenses, netProfit, totalOrders, completedOrders, newClients]
+        orders:
+          type: array
+          items: { $ref: "#/components/schemas/Order" }
+        budgetEntries:
+          type: array
+          items: { $ref: "#/components/schemas/BudgetEntry" }
+        expenseByCategory:
+          type: array
+          items:
+            type: object
+            properties:
+              category: { type: string }
+              amount: { type: number }
+            required: [category, amount]
+        incomeByCategory:
+          type: array
+          items:
+            type: object
+            properties:
+              category: { type: string }
+              amount: { type: number }
+            required: [category, amount]
+      required: [year, month, monthName, generatedAt, summary, orders, budgetEntries, expenseByCategory, incomeByCategory]
+
+    Package:
+      type: object
+      properties:
+        id: { type: integer }
+        serviceType: { type: string }
+        subType: { type: string, nullable: true }
+        name: { type: string }
+        price: { type: number }
+        description: { type: string, nullable: true }
+        isActive: { type: boolean }
+        createdAt: { type: string }
+      required: [id, serviceType, name, price, isActive, createdAt]
+
+    CreatePackageBody:
+      type: object
+      properties:
+        serviceType: { type: string }
+        subType: { type: string, nullable: true }
+        name: { type: string }
+        price: { type: number }
+        description: { type: string, nullable: true }
+        isActive: { type: boolean }
+      required: [serviceType, name, price]
+
+    StudioSettings:
+      type: object
+      properties:
+        studio_name:    { type: string }
+        studio_phone:   { type: string }
+        studio_email:   { type: string }
+        studio_address: { type: string }
+      additionalProperties:
+        type: string
+

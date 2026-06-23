@@ -1,0 +1,396 @@
+
+
+2026-05-23 12:58:46.49
+[ErrorBoundary]
+{}
+2026-05-23 12:58:46.49
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.07
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.33
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:47.61
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+{message: "Failed to execute 'json' on 'Response': Unexpected token '<', "<!DOCTYPE "... is not valid JSON", stack: "SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON at fetchAll (https://935a6bc7-6193-4e2a-920d-6c839ab9f944-00-nqrkqsttwvgy.pike.replit.dev:3000/src/pages/Insights.tsx:209:60)"}
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+%o %s %s
+{}
+The above error occurred in the <Packages> component.
+React will try to recreate this component tree from scratch using the error boundary you provided, ErrorBoundary.
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:54.74
+[ErrorBoundary]
+{}
+2026-05-23 12:58:59.59
+{message: "Failed to execute 'json' on 'Response': Unexpected token '<', "<!DOCTYPE "... is not valid JSON", stack: "SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON at fetchAll (https://935a6bc7-6193-4e2a-920d-6c839ab9f944-00-nqrkqsttwvgy.pike.replit.dev:3000/src/pages/Insights.tsx:209:60)"}

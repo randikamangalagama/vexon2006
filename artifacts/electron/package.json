@@ -1,0 +1,95 @@
+{
+  "name": "@workspace/vexon-studio-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Vexon Studio Management — Desktop App",
+  "author": "Vexon Studios",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build:ts": "node build.mjs",
+    "build:frontend": "cross-env PORT=3000 BASE_PATH=/ pnpm --filter @workspace/vexon-studio run build",
+    "copy:web": "node -e \"const{cpSync,rmSync}=require('fs');rmSync('web',{recursive:true,force:true});cpSync('../vexon-studio/dist/public','web',{recursive:true});console.log('web copied')\"",
+    "build:all": "pnpm run build:frontend && pnpm run copy:web && pnpm run build:ts",
+    "dist:win": "pnpm run build:all && electron-builder --win",
+    "dist:dir": "pnpm run build:all && electron-builder --dir",
+    "dist:linux": "pnpm run build:all && electron-builder --linux",
+    "dev": "electron ."
+  },
+  "build": {
+    "appId": "com.vexonstudios.management",
+    "productName": "Vexon Studio",
+    "copyright": "Copyright © 2026 Vexon Studios",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist/server.cjs",
+        "to": "server.cjs"
+      },
+      {
+        "from": "web",
+        "to": "web"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signingHashAlgorithms": [],
+      "sign": null,
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerSidebar": "build/sidebar.bmp",
+      "uninstallerSidebar": "build/sidebar.bmp",
+      "installerHeader": "build/header.bmp",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vexon Studio"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "category": "Office"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.business"
+    }
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "date-fns": "^3.6.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.0.0",
+    "cross-env": "^7.0.3",
+    "electron": "^36.3.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.27.3",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,9 @@
+artifacts/electron/release/Vexon-Studio-1.0.0-win-x64.tar.gz filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/linux-unpacked/@workspacevexon-studio-desktop filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/win-unpacked/Vexon[[:space:]]Studio.exe filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/Vexon[[:space:]]Studio-1.0.0-win.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/Vexon[[:space:]]Studio[[:space:]]Setup[[:space:]]1.0.0.exe filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/Vexon[[:space:]]Studio[[:space:]]Setup[[:space:]]1.0.0.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/Vexon-Studio-Setup-1.0.0.zip filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/Vexon[[:space:]]Studio[[:space:]]Setup[[:space:]]2.0.0.exe filter=lfs diff=lfs merge=lfs -text
+artifacts/electron/release/Vexon-Studio-Setup-2.0.0.zip filter=lfs diff=lfs merge=lfs -text
