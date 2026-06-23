@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useGetNotifications, getGetNotificationsQueryKey } from "@workspace/api-client-react";
-import { Bell, BellRing, X, Calendar, Clock, DollarSign, FileText, ChevronDown } from "lucide-react";
+import { Bell, BellRing, X, Calendar, Clock, DollarSign, FileText, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLocation } from "wouter";
@@ -17,6 +17,7 @@ const typeIcons: Record<string, any> = {
   deadline_due: Clock,
   balance_due: DollarSign,
   monthly_report: FileText,
+  equipment_maintenance: Wrench,
 };
 
 export function NotificationPanel() {
