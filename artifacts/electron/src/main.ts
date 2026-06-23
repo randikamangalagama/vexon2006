@@ -194,7 +194,7 @@ async function createWindow(port: number) {
           label: "About Vexon Studio",
           click: () => dialog.showMessageBox({
             type: "info", title: "Vexon Studio",
-            message: "Vexon Studio Management v2.0",
+            message: "Vexon Studio Management v2.1",
             detail: "A professional offline management system\nfor photography & videography studios.\n\nData stored locally — no internet required.\n\n© 2026 Vexon Studios",
             buttons: ["OK"],
           }),

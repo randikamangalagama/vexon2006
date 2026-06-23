@@ -1,6 +1,6 @@
 {
   "name": "@workspace/vexon-studio-desktop",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Vexon Studio Management — Desktop App",
   "author": "Vexon Studios",
@@ -40,7 +40,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.ico",
@@ -66,7 +68,9 @@
       "target": [
         {
           "target": "AppImage",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "assets/icon.ico",
@@ -75,7 +79,8 @@
     "mac": {
       "target": "dmg",
       "category": "public.app-category.business"
-    }
+    },
+    "asar": false
   },
   "dependencies": {
     "cors": "^2.8.5",

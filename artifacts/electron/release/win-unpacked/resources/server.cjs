@@ -25805,7 +25805,7 @@ app.use((0, import_cors.default)());
 app.use(import_express.default.json({ limit: "10mb" }));
 app.use(import_express.default.static(webPath));
 app.get("/api/healthz", (_req, res) => {
-  res.json({ status: "ok", version: "2.0.0", db: "node:sqlite" });
+  res.json({ status: "ok", version: "2.1.0", db: "node:sqlite" });
 });
 app.get("/api/clients", (req, res) => {
   let clients = all("SELECT * FROM clients ORDER BY name");

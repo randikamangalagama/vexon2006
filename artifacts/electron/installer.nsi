@@ -8,7 +8,7 @@
 
 ; ── General ──────────────────────────────────────────────────────────────────
 Name "Vexon Studio"
-OutFile "release\Vexon Studio Setup 2.0.0.exe"
+OutFile "release\Vexon Studio Setup 2.1.0.exe"
 Unicode True
 InstallDir "$PROGRAMFILES64\Vexon Studio"
 InstallDirRegKey HKLM "Software\Vexon Studios\Vexon Studio" "InstallPath"
@@ -63,12 +63,12 @@ SetCompressor /SOLID zlib
 !insertmacro MUI_LANGUAGE "English"
 
 ; ── Version Information ──────────────────────────────────────────────────────
-VIProductVersion "2.0.0.0"
+VIProductVersion "2.1.0.0"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName"      "Vexon Studio"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName"      "Vexon Studios"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription"  "Vexon Studio Management System Installer"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion"      "2.0.0.0"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion"   "2.0.0.0"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion"      "2.1.0.0"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion"   "2.1.0.0"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright"   "Copyright © 2026 Vexon Studios"
 
 ; ── Install Section ──────────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ Section "Vexon Studio" SecMain
     "Publisher" "Vexon Studios"
   WriteRegStr HKLM \
     "Software\Microsoft\Windows\CurrentVersion\Uninstall\VexonStudio" \
-    "DisplayVersion" "2.0.0"
+    "DisplayVersion" "2.1.0"
   WriteRegStr HKLM \
     "Software\Microsoft\Windows\CurrentVersion\Uninstall\VexonStudio" \
     "DisplayIcon" "$INSTDIR\Vexon Studio.exe"
